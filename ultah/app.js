@@ -274,11 +274,13 @@
   }
 
   function buildShareUrl() {
+    const name = state.name.trim() || 'Sahabat Terbaik';
+    const compactDate = (state.date || getTodayISO()).replace(/-/g, '');
+    const token = `${name}~${compactDate}~${state.theme}`;
+
     const url = new URL(window.location.href);
     url.search = '';
-    url.searchParams.set('n', state.name.trim() || 'Sahabat Terbaik');
-    url.searchParams.set('t', state.date || getTodayISO());
-    url.searchParams.set('theme', state.theme);
+    url.searchParams.set('u', token);
     if (state.msg.trim()) url.searchParams.set('m', state.msg.trim());
     return url.toString();
   }
@@ -829,10 +831,20 @@
   // ---------- Init ----------
   function initFromUrl() {
     const params = new URLSearchParams(window.location.search);
-    const n = params.get('n');
-    const t = params.get('t');
-    const theme = params.get('theme');
+    const u = params.get('u');
+    let n = params.get('n');
+    let t = params.get('t');
+    let theme = params.get('theme');
     const m = params.get('m');
+
+    if (u) {
+      const [uName, uDate, uTheme] = u.split('~');
+      if (uName) n = uName;
+      if (uDate && /^\d{8}$/.test(uDate)) {
+        t = `${uDate.slice(0, 4)}-${uDate.slice(4, 6)}-${uDate.slice(6, 8)}`;
+      }
+      if (uTheme) theme = uTheme;
+    }
 
     renderThemePicker();
 
