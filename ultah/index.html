@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ucapan Ulang Tahun — Erzet Works</title>
+  <meta name="description" content="Buat dan bagikan ucapan ulang tahun spesial dengan pilihan tema warna.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-emerald">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient background glow -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ================= CREATOR / STUDIO MODE ================= -->
+  <main id="studio-view" class="studio-view">
+    <header class="studio-header">
+      <a href="../" class="back-link" title="Kembali ke Erzet Works">← Beranda</a>
+      <div class="studio-title-wrap">
+        <h1>Kartu Ucapan Ulang Tahun</h1>
+        <p>Masukkan nama, tanggal, dan pilih tema warna — langsung jadi tampilan siap share.</p>
+      </div>
+    </header>
+
+    <div class="studio-grid">
+      <!-- Form Panel -->
+      <section class="panel form-panel" aria-label="Pengaturan Ucapan">
+        <form id="birthday-form" autocomplete="off">
+          <div class="field">
+            <label for="input-name">Nama yang Berulang Tahun <span class="req">*</span></label>
+            <input
+              type="text"
+              id="input-name"
+              placeholder="Contoh: Budi Santoso"
+              maxlength="60"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="input-date">Tanggal Ulang Tahun <span class="req">*</span></label>
+            <input type="date" id="input-date" required>
+          </div>
+
+          <div class="field">
+            <label>Pilih Tema Warna</label>
+            <div id="theme-grid" class="theme-grid" role="radiogroup" aria-label="Tema Warna"></div>
+          </div>
+
+          <details class="optional-details">
+            <summary>Pengaturan Tambahan (Opsional)</summary>
+            <div class="optional-body">
+              <div class="field">
+                <label for="input-msg">Pesan Ucapan</label>
+                <textarea
+                  id="input-msg"
+                  rows="3"
+                  maxlength="240"
+                  placeholder="Semoga panjang umur, sehat selalu, dimudahkan rezekinya, dan penuh kebahagiaan di usia yang baru!"
+                ></textarea>
+              </div>
+            </div>
+          </details>
+
+          <div class="action-buttons">
+            <button type="button" id="btn-copy" class="btn btn-primary">
+              <span>🔗</span> Salin Link Share
+            </button>
+            <button type="button" id="btn-wa" class="btn btn-wa">
+              <span>💬</span> Share WhatsApp
+            </button>
+            <button type="button" id="btn-download" class="btn btn-secondary">
+              <span>📥</span> Download Kartu (PNG)
+            </button>
+            <button type="button" id="btn-preview" class="btn btn-ghost">
+              <span>✨</span> Buka Layar Penuh
+            </button>
+          </div>
+        </form>
+
+        <!-- Saved routine history -->
+        <div id="history-section" class="history-section hidden">
+          <div class="history-header">
+            <span>Riwayat Tersimpan</span>
+            <button type="button" id="btn-clear-history" class="text-btn">Hapus</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- Live Preview Panel -->
+      <section class="panel preview-panel" aria-label="Pratinjau Tampilan">
+        <div class="preview-label">
+          <span>👁️ Pratinjau Tampilan Share</span>
+          <span id="preview-theme-name" class="theme-pill">Emerald Gold</span>
+        </div>
+        <div class="preview-stage">
+          <div id="preview-card-mount" class="card-mount preview-mode"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= SHARE / CELEBRATION MODE ================= -->
+  <main id="share-view" class="share-view hidden">
+    <div class="floating-items" aria-hidden="true">
+      <span>🎈</span><span>✨</span><span>🎉</span><span>⭐</span><span>🎊</span><span>🎈</span>
+      <span>✨</span><span>🎈</span><span>🎊</span><span>⭐</span><span>🎉</span><span>✨</span>
+      <span>🎈</span><span>⭐</span><span>🎉</span><span>✨</span><span>🎈</span><span>🎊</span>
+    </div>
+    <div id="share-card-mount" class="card-mount share-mode"></div>
+  </main>
+
+  <!-- Jumpscare Gift Overlay -->
+  <div id="jumpscare-overlay" class="jumpscare-overlay hidden" role="dialog" aria-modal="true" aria-label="Kejutan Kado">
+    <div class="jumpscare-box">
+      <img src="assets/kado-kejutan.jpg" alt="Kejutan Kado Ulang Tahun">
+      <p class="jumpscare-caption">DORR!! Selamat Ulang Tahun! 😂🎉</p>
+      <button type="button" id="btn-close-jumpscare" class="pill-btn">Tutup 😂</button>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

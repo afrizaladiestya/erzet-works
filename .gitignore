@@ -1,0 +1,12 @@
+# Abaikan data runtime room & foto avatar saat main
+ludo/data/rooms/*.json
+ludo/data/avatars/*.jpg
+ludo/data/avatars/*.jpeg
+ludo/data/avatars/*.png
+ludo/data/avatars/*.webp
+ludo/data/voices/*.*
+!ludo/data/voices/.gitkeep
+
+# Abaikan file sistem
+.DS_Store
+Thumbs.db
