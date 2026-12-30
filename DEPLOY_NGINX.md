@@ -1,8 +1,9 @@
 # Panduan Deploy ke Server STB (Nginx + PHP-FPM)
 
-Proyek ini berisi dua game siap pakai untuk `erzetworks.com`:
+Proyek ini berisi aplikasi siap pakai untuk `erzetworks.com`:
 - `ludo/` → `https://erzetworks.com/ludo/` (Ludo Multiplayer dinamis 2–8 pemain + Bot AI)
 - `astro/` → `https://erzetworks.com/astro/` (Astro Defender Arcade)
+- `ultah/` → `https://erzetworks.com/ultah/` (Kartu Ucapan Ulang Tahun)
 - `index.html` → Halaman portal di `https://erzetworks.com/`
 
 ## 1. Pastikan PHP-FPM Terpasang di STB

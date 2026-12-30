@@ -92,6 +92,8 @@
   const themeGrid = document.getElementById('theme-grid');
   const previewThemeName = document.getElementById('preview-theme-name');
   const previewMount = document.getElementById('preview-card-mount');
+  const shareGate = document.getElementById('share-gate');
+  const btnOpenGreeting = document.getElementById('btn-open-greeting');
   const shareMount = document.getElementById('share-card-mount');
   const historySection = document.getElementById('history-section');
   const historyList = document.getElementById('history-list');
@@ -366,20 +368,27 @@
   }
 
   // ---------- Mode Switching ----------
+  function revealGreeting() {
+    shareGate.classList.add('hidden');
+    shareMount.classList.remove('hidden');
+    renderCard();
+    burstConfetti(140);
+    startMusic();
+    showToast('🔊 Pastikan volume suara kamu sedang menyala ya!');
+  }
+
   function enterShareMode(isCreatorPreview = false) {
     state.mode = 'share';
     studioView.classList.add('hidden');
     shareView.classList.remove('hidden');
     applyTheme(state.theme);
-    renderCard();
-    burstConfetti(140);
     document.title = `Selamat Ulang Tahun, ${state.name.trim() || 'Sahabat'}! 🎂`;
 
     if (isCreatorPreview) {
       window.history.pushState({}, '', buildShareUrl());
     }
-    tryAutoplayMusic();
-    showToast('🔊 Pastikan volume suara kamu sedang menyala ya!');
+    shareMount.classList.add('hidden');
+    shareGate.classList.remove('hidden');
   }
 
   function enterStudioMode() {
@@ -802,6 +811,8 @@
     renderHistory();
     showToast('🗑️ Riwayat dibersihkan.');
   });
+
+  btnOpenGreeting.addEventListener('click', revealGreeting);
 
   const closeJumpscare = () => {
     jumpscareOverlay.classList.add('hidden');
